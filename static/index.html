@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivy Scan Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <header class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">Trivy Image Scan Reporting</h1>
+            <p class="text-gray-600">Centralized dashboard for vulnerability results</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            <!-- Summary Chart Card -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-xl font-semibold mb-4 text-gray-700">Latest Scan Summary</h2>
+                <canvas id="summaryChart"></canvas>
+            </div>
+
+            <!-- Stats Overview Card -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-xl font-semibold mb-4 text-gray-700">Total Statistics</h2>
+                <div id="statsOverview" class="grid grid-cols-2 gap-4 text-center">
+                    <div class="p-4 bg-red-100 rounded">
+                        <span class="block text-2xl font-bold text-red-600" id="statCritical">0</span>
+                        <span class="text-sm text-red-600 uppercase">Critical</span>
+                    </div>
+                    <div class="p-4 bg-orange-100 rounded">
+                        <span class="block text-2xl font-bold text-orange-600" id="statHigh">0</span>
+                        <span class="text-sm text-orange-600 uppercase">High</span>
+                    </div>
+                    <div class="p-4 bg-yellow-100 rounded">
+                        <span class="block text-2xl font-bold text-yellow-600" id="statMedium">0</span>
+                        <span class="text-sm text-yellow-600 uppercase">Medium</span>
+                    </div>
+                    <div class="p-4 bg-blue-100 rounded">
+                        <span class="block text-2xl font-bold text-blue-600" id="statLow">0</span>
+                        <span class="text-sm text-blue-600 uppercase">Low</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <h2 class="text-xl font-semibold p-6 border-b text-gray-700">Recent Scans</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-sm font-medium text-gray-500 uppercase">Scan ID</th>
+                            <th class="px-6 py-3 text-sm font-medium text-gray-500 uppercase">Artifact Name</th>
+                            <th class="px-6 py-3 text-sm font-medium text-gray-500 uppercase">Type</th>
+                            <th class="px-6 py-3 text-sm font-medium text-gray-500 uppercase">Vulnerabilities</th>
+                            <th class="px-6 py-3 text-sm font-medium text-gray-500 uppercase">Date</th>
+                            <th class="px-6 py-3 text-sm font-medium text-gray-500 uppercase">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scanTableBody">
+                        <!-- Content loaded by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Scan Details -->
+    <div id="detailModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
+            <div class="p-6 border-b flex justify-between items-center">
+                <h3 class="text-2xl font-bold text-gray-800" id="modalTitle">Scan Details</h3>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+            <div class="p-6 overflow-y-auto flex-1">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="py-2 px-4">Severity</th>
+                                <th class="py-2 px-4">Package</th>
+                                <th class="py-2 px-4">ID</th>
+                                <th class="py-2 px-4">Fixed Version</th>
+                            </tr>
+                        </thead>
+                        <tbody id="modalTableBody">
+                            <!-- Details loaded by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
